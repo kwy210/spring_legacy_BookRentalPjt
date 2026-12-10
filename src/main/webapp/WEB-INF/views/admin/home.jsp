@@ -11,19 +11,19 @@
 </head>
 <body>
 
-		<jsp:include page="../include/header.jsp"  />
+	<jsp:include page="../include/header.jsp"  />
 
-		<jsp:include page="./include/nav.jsp"  />
+	<jsp:include page="./include/nav.jsp"  />
 
-		<section>
-				<div id="section_wrap">
-						<div class="word">
-									<h3>ADMIN HOME</h3>
-						</div>
-				</div>
-		</section>
+	<section>
+			<div id="section_wrap">
+					<div class="word">
+								<h3>ADMIN HOME</h3>
+					</div>
+			</div>
+	</section>
 
-		<jsp:include page="../include/footer.jsp"  />
+	<jsp:include page="../include/footer.jsp"  />
 
 </body>
 </html>

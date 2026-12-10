@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+       
+       <!-- 톰캣이 Hikari 를 못찾는다 dataSource 라고 써야 찾을수 있다 -->
+       <!-- HikariCP -->
+       <bean 
+	       id="dataSource"
+	       class="com.zaxxer.hikari.HikariDataSource"
+	       destroy-method="close">
+       
+			<!-- MySQL 연결 정보 -->
+       		<property
+       		 name="driverClassName" 
+       		 value="com.mysql.cj.jdbc.Driver" />
+       		
+       		<property
+       		 name="jdbcUrl" 
+       		 value="jdbc:mysql://127.0.0.1:3306/db_library" />
+       		 
+       		<property 
+       		 name="username" 
+       		 value="root" />
+       
+       		<property 
+       		 name="password" 
+       		 value="1234" />
+       		 
+       		 <!-- Connection pool 설정 -->
+       		 <!-- maximumPoolSize : 최대 커넥션 개수 -->
+       		 <property
+       		  name="maximumPoolSize" 
+       		  value="20" />
+       		
+       		 <!-- minimumIdle : 최소 커넥션 개수 -->
+       		 <property
+       		  name="minimumIdle" 
+       		  value="5" />
+       		
+       		 <!-- Connection 설정 -->
+       		 <!-- 30000ms == 30초 -->
+       		<property
+       		 name="connectionTimeout" 
+       		 value="30000"/>
+       		 
+       		<!-- 물레방아 기법을 위한 대기시간 60초 -->
+       		<property
+       		 name="idleTimeout" 
+       		 value="60000"/>
+       		 
+       		<!-- 코드하나가 응답을 안하면 기달려 주는 시간 30분 -->
+       		<property
+       		 name="maxLifetime" 
+       		 value="1800000"/>
+       		
+       		
+       		
+       </bean>
+       
+       <!-- 아무 class 가서 자동완성을 이용해서 주소를 가져온다 -->
+       <!-- JDBCTemplate -->
+       <bean 
+	        id="jdbcTemplate"
+	        class="org.springframework.jdbc.core.JdbcTemplate">
+	        
+	        <property name="dataSource" ref="dataSource"/>
+        
+       </bean>
+       
+       
+       
+       
+       
+       
+       
+       
+       
+       
+</beans>

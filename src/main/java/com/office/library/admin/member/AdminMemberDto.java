@@ -13,7 +13,7 @@ public class AdminMemberDto {
 		private String	a_m_mail;	
 		private String  a_m_phone;	
 		private String	a_m_reg_date;	
-		private String	a_m_mod_date  ;
+		private String	a_m_mod_date;
 
 public AdminMemberDto() {
 	// TODO Auto-generated constructor stub

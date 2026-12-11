@@ -1,5 +1,7 @@
 package com.office.library.admin.member;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -59,4 +61,52 @@ public class AdminMemberService {
 		
 	}
 
+	public String loginConfirm(AdminMemberDto adminMemberDto) {
+		// TODO Auto-generated method stub
+		AdminMemberDto selectedAdminMemberDto =
+				adminMemberDao.selectAdminByAMId(adminMemberDto.getA_m_id());
+		
+		if (selectedAdminMemberDto != null
+				&&
+		passwordEncoder.matches(adminMemberDto.getA_m_pw(), selectedAdminMemberDto.getA_m_pw())) {
+		
+					System.out.println(CLASS_NAME.concat("LOGIN SUCCESS"));
+							
+				return selectedAdminMemberDto.getA_m_id();
+			
+		} else {
+			System.out.println(CLASS_NAME.concat("LOGIN FAIL"));
+			
+			return null;
+		}
+		
+		
+	}
+
+	public List<AdminMemberDto> listupAdmin() {
+		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+		
+		List<AdminMemberDto> adminMemberDtos =
+				adminMemberDao.selectAdmins();
+		
+		return adminMemberDtos;
+	}
+
+	public void setAdminApproval(int a_m_no) {
+		System.out.println(CLASS_NAME.concat("setAdminAdpproval()"));
+		
+		int result = adminMemberDao.updataAdminApproval(a_m_no);
+		
+		if (result > 0) {
+	System.out.println(CLASS_NAME.concat("ADMIN APPROVAL UPDATE SUCCESS!!"));
+			
+		} else {
+			System.out.println(CLASS_NAME.concat("ADMIN APPROVAL UPDATE FAIL!!"));
+			
+		}
+		
+	}
+
+
+		
 }

@@ -1,0 +1,13 @@
+# Gmail SMTP 계정 및 앱 비밀번호 보안 설정 파일 제외
+mail-context.xml
+# 로컬 DB 접속 정보 (JDBC)
+/src/main/webapp/WEB-INF/spring/jdbc-context.xml
+
+# Maven 빌드 결과
+/target/
+
+# STS / Eclipse 프로젝트 설정
+/.classpath
+/.project
+/.settings/
+/.springBeans

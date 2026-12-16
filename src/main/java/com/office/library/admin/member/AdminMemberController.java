@@ -11,20 +11,22 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @RequestMapping("/admin/member")
 public class AdminMemberController {
 	
+	final private String CLASS_NAME = "[AdminMemberController]";
+	
 	//@Autowired
-	final private AdminMemberService adminMemberService;
+	final private IAdminMemberService adminMemberService;
 	
 	@Autowired
-	public AdminMemberController(AdminMemberService adminMemberService) {
+	public AdminMemberController(IAdminMemberService adminMemberService) {
 		this.adminMemberService = adminMemberService;
 	}
 	
-	final private String CLASS_NAME = "[AdminMemberController] ";
 
 	/*
 	 * 회원 가입 양식 get 방식은 매소드 생략 가능
@@ -108,8 +110,9 @@ public class AdminMemberController {
 		return nextPage;
 	}
 	
-	// 관리자 목록
+	// 관리자 목록 - Model
 	
+	/*
 	@GetMapping("/listupAdmin")
 	public String listupAdmin(Model model) {
 		System.out.println(CLASS_NAME.concat("listupAdmin()"));
@@ -123,6 +126,28 @@ public class AdminMemberController {
 		
 		return nextPage;
 	}
+	*/
+	
+	// 관리자 목록 2 - ModelAndView 
+	// Model: 서버에서 클라이언트로 데이터만 전송할 때
+	// ModelAndView : 서버에서 클라이언트로 데이터&뷰 까지 담당할 때
+	
+	@GetMapping("/listupAdmin")
+	public ModelAndView listupAdmin() {
+		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+
+		String nextPage = "admin/member/listup_admins";
+		
+		List<AdminMemberDto> adminMemberDtos =
+				adminMemberService.listupAdmin();
+		
+		ModelAndView modelAndView = new ModelAndView();
+		modelAndView.setViewName(nextPage);
+		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
+		
+		return modelAndView;
+	}
+	
 	
 	@GetMapping("/setAdminApproval")
 	public String setAdminApproval(@RequestParam("a_m_no") int a_m_no) {
@@ -134,4 +159,70 @@ public class AdminMemberController {
 		
 		return nextPage;
 	}
+	
+	/*
+	 * 계정 수정 양식
+	 */
+	@GetMapping("/modifyAccountForm")
+	public String modifyAccountForm(HttpSession session, Model model) {
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+
+		String nextPage = "admin/member/modify_account_form";
+		
+	    Object object =	session.getAttribute("signInedAdminMemberID");
+		
+		AdminMemberDto signInedAdminMemberDto =
+				adminMemberService.modifyAccountForm(String.valueOf(object));
+		
+		model.addAttribute("signInedAdminMemberDto", signInedAdminMemberDto);
+		
+		return nextPage;
 	}
+	
+	@PostMapping("/modifyAccountConfirm")
+	public String modifyAccountConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("modifyAccountConfirm()"));
+
+		String nextPage = "admin/member/modify_account_ok";
+		
+		int result = adminMemberService.modifyAccountFirm(adminMemberDto);
+		
+		if (result <= 0) {
+			nextPage = "admin/member/modify_account_ng";
+		}
+		
+		return nextPage;
+		
+	}
+
+	
+	/*
+	 * 비밀번호 찾기
+	 */
+	@GetMapping("/findPasswordForm")
+	public String findPasswordForm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("findPasswordForm()"));
+
+		String nextPage = "admin/member/find_password_form";
+		
+		return nextPage;
+	}
+	
+	/*
+	 * 비밀번호 찾기 확인
+	 */
+	@PostMapping("/findPasswordConFirm")
+	public String findPasswordConFirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("findPasswordConFirm()"));
+
+		String nextPage = "admin/member/find_password_ok";
+		
+		int result = adminMemberService.finfPasswordConfirm(adminMemberDto);
+		
+		if (result <= 0) {
+			nextPage = "admin/member/find_password_ng";
+		}
+		
+		return nextPage;
+	}
+}

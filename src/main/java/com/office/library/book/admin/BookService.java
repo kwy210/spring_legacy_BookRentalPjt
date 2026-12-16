@@ -1,0 +1,57 @@
+package com.office.library.book.admin;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.office.library.book.BookDto;
+
+@Service
+public class BookService {
+
+	final private String CLASS_NAME = "[BookService]" ;
+	
+	final static  public int BOOK_ISBN_ALREADY_EXIST = 0;
+	
+	final static  public int BOOK_REGISTER_SEUCCES = 1;
+
+	final static  public int BOOK_REGISTER_FALI = -1;
+
+	
+	final private BookDao bookDao;
+	
+	
+	
+	@Autowired
+	public BookService(BookDao bookDao){
+		this.bookDao = bookDao;
+	}
+
+	public int registerBookConfirm(BookDto bookDto) {
+		System.out.println(CLASS_NAME.concat("registerBookConfirm()"));
+		
+		boolean inISBN = bookDao.inISBN(bookDto.getB_isbn());
+		
+		if (!inISBN) {
+			int result = bookDao.insertNewBook(bookDto);
+			
+			if (result > 0) {
+				System.out.println("등록 성공");
+				
+				return BOOK_REGISTER_SEUCCES;
+			}else {
+				System.out.println("등록 실패");
+				
+				return BOOK_REGISTER_FALI;
+			}
+			
+		}else {
+			System.out.println("등록 실패");
+			
+			return BOOK_ISBN_ALREADY_EXIST;
+		}
+		
+	}
+	
+	
+	
+}

@@ -1,12 +1,15 @@
 package com.office.library.book.admin;
 
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
-
+import org.springframework.web.servlet.ModelAndView;
 
 import com.office.library.book.BookDto;
 import com.office.library.book.admin.utill.UploadFileService;
@@ -56,6 +59,8 @@ public class BookController {
 		
 		if (!file.getOriginalFilename().equals("")) {
 			
+			
+			
 			String saveFileName = uploadFileService.upload(file);
 			
 			if (saveFileName !=null) {
@@ -75,6 +80,37 @@ public class BookController {
 		}
 		
 		return nextPage;
+		
+	}
+		
+		@GetMapping("/searchBookConfirm")
+		public String searchBookConfirm(BookDto bookDto,Model model) {
+			System.out.println(CLASS_NAME.concat("searchBookConfirm()"));
+		
+		String nextPage = "admin/book/search_book_form";
+		
+		List<BookDto> bookDtos =
+					bookService.searchBookConfirm(bookDto.getB_name());
+		
+		model.addAttribute("bookDtos", bookDtos);
+		
+		return nextPage;
+		
+		}
+		
+		@GetMapping("/boolDetail")
+		public ModelAndView bookDetail(@RequestParam int b_no, Model model) {
+			System.out.println(CLASS_NAME.concat("bookDetail()"));
+		
+		String nextPage = "admin/book/book_detail";
+		
+		BookDto bookDto = bookService.bookDetail(b_no);
+		
+		ModelAndView modelAndView = new ModelAndView();
+		modelAndView.setViewName(nextPage);
+		modelAndView.addObject("bookDto",bookDto);
+		
+		return modelAndView;
 		
 	}
 	

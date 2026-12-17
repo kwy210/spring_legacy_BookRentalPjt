@@ -25,6 +25,7 @@ public class BookController {
 	final private UploadFileService uploadFileService;
 	
 	
+	
 	public BookController(BookService bookService, UploadFileService uploadFileService) {
 		this.bookService = bookService;
 		this.uploadFileService = uploadFileService;
@@ -58,9 +59,7 @@ public class BookController {
 		// save file
 		
 		if (!file.getOriginalFilename().equals("")) {
-			
-			
-			
+
 			String saveFileName = uploadFileService.upload(file);
 			
 			if (saveFileName !=null) {
@@ -114,5 +113,49 @@ public class BookController {
 		
 	}
 	
-	
+//	도서 수정 양식
+		@GetMapping("/modifyBookForm")
+		public String modifyBookForm(@RequestParam int b_no, Model model) {
+			System.out.println(CLASS_NAME.concat("modifyBookForm()"));
+		
+		String nextPage = "admin/book/modify_book_form";
+		
+		BookDto bookDto = bookService.modifyBookForm(b_no);
+		
+		model.addAttribute("bookDto", bookDto);
+		
+		return nextPage;
+	}
+		
+// 도서 수정 확인
+		@PostMapping("/modifyBookConfirm")
+		public String modifyBookConfirm(BookDto bookDto, 
+				@RequestParam("file") MultipartFile file) {
+		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));
+			
+		String nextPage = "admin/book/modify_book_ok";
+		
+		if (!file.getOriginalFilename().equals("")) {
+
+			String saveFileName = uploadFileService.upload(file);
+			
+			if (saveFileName !=null) {
+				bookDto.setB_thumbnail(saveFileName);
+			}
+			
+		}
+		
+		//bookService
+		
+		int result = bookService.modifyBookConfirm(bookDto);
+		
+		if (result == BookService.BOOK_MODIFY_FALI) {
+			nextPage = "admin/book/modify_book_ng";
+		}
+		return nextPage;
+	}
+		
+		
+		
+		
 }

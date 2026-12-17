@@ -13,11 +13,11 @@ public class BookService {
 	final private String CLASS_NAME = "[BookService]" ;
 	
 	final static  public int BOOK_ISBN_ALREADY_EXIST = 0;
-	
 	final static  public int BOOK_REGISTER_SEUCCES = 1;
-
 	final static  public int BOOK_REGISTER_FALI = -1;
 
+	final static  public int BOOK_MODIFY_SEUCCES = 1;
+	final static  public int BOOK_MODIFY_FALI = 0;
 	
 	final private BookDao bookDao;
 	
@@ -66,6 +66,18 @@ public class BookService {
 		
 		
 		return bookDao.selectBookByBNo(b_no);
+	}
+
+	public BookDto modifyBookForm(int b_no) {
+		System.out.println(CLASS_NAME.concat("modifyBookForm()"));
+		
+		return bookDao.selectBookByBNo(b_no);
+	}
+
+	public int modifyBookConfirm(BookDto bookDto) {
+		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));
+		
+		return bookDao.updateBook(bookDto);
 	}
 	
 	

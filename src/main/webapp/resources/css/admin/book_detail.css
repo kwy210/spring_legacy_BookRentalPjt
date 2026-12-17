@@ -14,7 +14,7 @@ section {
 }
 
 #section_wrap div.book_ditail {
-	width: 1024;
+	width: 1024px;
 	margin: 0 auto;
 }
 
@@ -80,7 +80,7 @@ section {
 	border-radius: 5px;
 	font-weight: bold;
 	background-color: #f0f0f0;
-	color: #2e2e2e
+	color: #2e2e2e;
 }
 
 #section_wrap div.buttons a:hover {

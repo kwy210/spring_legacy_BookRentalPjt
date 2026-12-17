@@ -41,7 +41,7 @@
 					<c:forEach var="item" items="${bookDtos}">
 						<tr>
 							<td>
-							<c:url value="/book/admin/boolDetail" var="detail_url" >
+							<c:url value="/book/admin/bookDetail" var="detail_url" >
 								<c:param name="b_no" value="${item.b_no}"></c:param>
 							</c:url>
 							<a href="${detail_url}">${item.b_name}</a>

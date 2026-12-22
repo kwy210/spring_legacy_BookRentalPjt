@@ -163,6 +163,15 @@
 		    <version>1.6.2</version>
 		</dependency>
 		
+		<!-- Lombok -->
+		<!-- Source: https://mvnrepository.com/artifact/org.projectlombok/lombok -->
+		<dependency>
+		    <groupId>org.projectlombok</groupId>
+		    <artifactId>lombok</artifactId>
+		    <version>1.18.24</version>
+		    <scope>provided</scope>
+		</dependency>
+		
 		<!-- File upload -->
 		<!-- Source: https://mvnrepository.com/artifact/commons-fileupload/commons-fileupload -->
 		<dependency>

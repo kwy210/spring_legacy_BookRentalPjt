@@ -59,7 +59,7 @@ public class UserMemberServiceImpl implements UserMemberService {
 		System.out.println(CLASS_NAME.concat("loginConfirm()"));
 		
 		UserMemberDto selectedMemberDto =
-				UserMemberDao.selectUserByUMId(userMemberDto.getU_m_id());
+				userMemberDao.selectUserByUMId(userMemberDto.getU_m_id());
 		
 		if (selectedMemberDto != null) {
 			

@@ -16,6 +16,7 @@ import org.springframework.web.servlet.ModelAndView;
 import com.office.library.book.BookDto;
 import com.office.library.book.admin.utill.UploadFileService;
 
+//@Controller("admin.Bookcontroller")
 @Controller
 @RequestMapping("/book/admin")
 public class BookController {

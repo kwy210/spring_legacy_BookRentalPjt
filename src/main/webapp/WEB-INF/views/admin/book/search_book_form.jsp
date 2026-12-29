@@ -51,14 +51,15 @@
 							<td>${item.b_publish_year}</td>
 							<td>${item.b_isbn}</td>
 							<td>${item.b_call_number}</td>
-							<td>${item.b_rental_able}</td>
 							
-							<c:choose>
-								<c:when test="${item.b_rental_able eq '0'}">대출중</c:when>
-								<c:when test="${item.b_rental_able eq '1'}">대출가능</c:when>
-								<c:otherwise>대출불가</c:otherwise>
-							</c:choose>
 							
+							<td>
+							    <c:choose>
+							        <c:when test="${item.b_rental_able eq '0'}">대출중</c:when>
+							        <c:when test="${item.b_rental_able eq '1'}">대출가능</c:when>
+							        <c:otherwise>대출불가</c:otherwise>
+							    </c:choose>
+							</td>
 						</tr>
 					</c:forEach>
 					</tbody>

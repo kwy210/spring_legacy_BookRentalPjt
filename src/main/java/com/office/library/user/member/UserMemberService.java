@@ -10,4 +10,6 @@ public interface UserMemberService {
 
 	String loginConfirm(UserMemberDto userMemberDto);
 
+	int getUserMemberservice(String u_m_id);
+
 }

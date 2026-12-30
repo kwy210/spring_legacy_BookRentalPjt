@@ -108,8 +108,8 @@ public class AdminMemberController {
 //		redirect == 서버에서 서버로 움직인다
 		String nextPage = "redirect:/admin";
 		
-		session.invalidate();
-		
+		//session.invalidate();
+		session.removeAttribute("signInedAdminMemberID");
 		return nextPage;
 	}
 	

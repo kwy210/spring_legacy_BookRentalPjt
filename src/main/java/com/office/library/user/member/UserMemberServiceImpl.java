@@ -5,7 +5,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserMemberServiceImpl implements UserMemberService {
+public  class UserMemberServiceImpl implements UserMemberService {
 
 	final private String CLASS_NAME = "[UserMemberService] ";
 	
@@ -81,7 +81,17 @@ public class UserMemberServiceImpl implements UserMemberService {
 		
 		
 	}
-	
+
+	@Override
+	public int getUserMemberservice(String u_m_id) {
+		System.out.println(CLASS_NAME.concat("getUserMemberNo()"));
+		
+		UserMemberDto selectUserMemberDto = 
+				userMemberDao.selectUserByUMId(u_m_id);
+		
+		return selectUserMemberDto.getU_m_no();
+	}
+
 }
 
 
